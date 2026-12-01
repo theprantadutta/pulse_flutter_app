@@ -202,7 +202,7 @@ install-age bucket (d0, d1_6, d7_29, d30) for a rough retention view. Rules:
   C++/WinRT channel (`windows/runner/startup_task.cpp`); unpackaged builds keep the HKCU Run key. Windows only lets the
   user re-enable a task they switched off in Task Manager › Startup apps.
 - Toast activation: `toast_activator.clsid` must equal the `guid` in `lib/services/background/notifications.dart`.
-- Version: `msix_version` must end in `.0` for the Store; keep it in step with `version:` (currently 1.2.5.0 / 1.2.5+10; bump the build number for every Play upload).
+- Version: `msix_version` must end in `.0` for the Store; keep it in step with `version:` (currently 1.2.6.0 / 1.2.6+11; bump the build number for every Play upload).
 - Policies (Store listing): https://legal.pranta.dev/pulse/privacy and https://legal.pranta.dev/pulse/terms, served
   from `G:\Personal\MyProjects\privacy-project\Projects\pulse\` (push to master → auto-deploys). Current versions:
   privacy 1.4, terms 1.3 (privacy 1.4 Nov 25, 2026: anonymous usage counts; 1.3 Nov 18: router control, saved router logins, anonymous router results); bump them and the dates whenever data use, services or permissions change.
