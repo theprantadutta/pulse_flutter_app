@@ -119,12 +119,12 @@ install-age bucket (d0, d1_6, d7_29, d30) for a rough retention view. Rules:
 - Never add identifiers, hosts, IPs, names, router data or results to a count. (`tip.done` counts a tip, never its amount.)
 - The owner reads totals in the Svelte dashboard at https://pulse.pranta.dev/admin (pulse-rust-api `dashboard/`).
 - Dec 2026 read-out (first 2 weeks in production): 1–7 active devices a day, all Android; Ping 325 uses, every other
-  tool single digits to ~18, Router 0, weak 7-day return. Response (1.2.7): Ping home's "More tools" row and
+  tool single digits to ~18, Router 0, weak 7-day return. Response (1.3.0): Ping home's "More tools" row and
   "Watch this host?" card (`screens/ping/ping_suggestions.dart`, events `home.tool` / `watch.hint`), `router.open`
   when the Router screen opens, review prompt after 3 runs from day 2. `test/services/usage_counts_test.dart`
   reads the server's `EVENTS` from `../pulse-rust-api/src/usage.rs`.
 
-### Onboarding (Dec 2026, 1.2.7)
+### Onboarding (Dec 2026, 1.3.0)
 - **Check my connection** (`services/net/connection_check.dart` + `providers/connection_check_provider.dart`,
   sheet `screens/ping/connection_check_sheet.dart`): pings the router, 1.1.1.1 and 8.8.8.8 together (8 rounds) plus a
   DNS lookup, then `diagnose()` (pure, unit-tested) gives a plain verdict: good / no network / router down / internet
@@ -177,6 +177,19 @@ install-age bucket (d0, d1_6, d7_29, d30) for a rough retention view. Rules:
     load, buying shows the thank-you hero, a second tip of the same product works (it's consumable).
   - App privacy label: purchases go through Apple; Pulse keeps only a local count and the anonymous `tip.done`
     total (already covered by the usage-counts answers). Nothing new to declare unless that changes.
+  - **Firebase was removed (Dec 14, 2026)**, see below. The iOS `Package.resolved` files
+    (`ios/Runner.xcworkspace/xcshareddata/swiftpm/` and `ios/Runner.xcodeproj/project.xcworkspace/xcshareddata/swiftpm/`)
+    still pin `firebase-ios-sdk`, leveldb and nanopb: Windows can't refresh them. On the Mac run `flutter clean`,
+    `flutter build ipa ...` (Flutter regenerates its plugin package), then in Xcode File › Packages › Reset Package
+    Caches if Firebase is still listed, and commit the updated `Package.resolved` files. Check that no Firebase
+    framework is in the built app (`find build/ios -iname "*firebase*"` is empty).
+
+### No Firebase (Dec 14, 2026)
+`firebase_core` (added Nov 11 with `flutterfire configure`, never initialized) was removed with the Google services
+Gradle plugin and the local `firebase.json`, `lib/firebase_options.dart` and `android/app/google-services.json`.
+The Firebase project `pulse-9fbeb` still exists in the owner's console, unused. The APK still holds `com.google.firebase.encoders*` and two Firebase exception classes: they come from Google
+Play Billing's own `datatransport` dependency (via flutter_inapp_purchase), not from the Firebase SDK (no `FirebaseApp`). Don't add any Firebase package back;
+the .gitignore entries stay so a stray `flutterfire configure` never commits config.
 
 ### Decisions made with the user
 - Persistence: **drift** (`lib/data/db/app_database.dart`, run `dart run build_runner build` after schema edits).
@@ -264,7 +277,7 @@ install-age bucket (d0, d1_6, d7_29, d30) for a rough retention view. Rules:
   C++/WinRT channel (`windows/runner/startup_task.cpp`); unpackaged builds keep the HKCU Run key. Windows only lets the
   user re-enable a task they switched off in Task Manager › Startup apps.
 - Toast activation: `toast_activator.clsid` must equal the `guid` in `lib/services/background/notifications.dart`.
-- Version: `msix_version` must end in `.0` for the Store; keep it in step with `version:` (currently 1.2.6.0 / 1.2.6+11; bump the build number for every Play upload).
+- Version: `msix_version` must end in `.0` for the Store; keep it in step with `version:` (currently 1.3.0.0 / 1.3.0+12; bump the build number for every Play upload).
 - Policies (Store listing): https://legal.pranta.dev/pulse/privacy and https://legal.pranta.dev/pulse/terms, served
   from `G:\Personal\MyProjects\privacy-project\Projects\pulse\` (push to master → auto-deploys). Current versions:
   privacy 1.5, terms 1.4, refund 1.1 (Dec 14, 2026: optional tips through the stores; privacy 1.4 Nov 25, 2026: anonymous usage counts; 1.3 Nov 18: router control, saved router logins, anonymous router results); bump them and the dates whenever data use, services or permissions change.
