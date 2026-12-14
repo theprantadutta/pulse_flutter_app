@@ -32,9 +32,9 @@ class PulseShell extends StatelessWidget {
     final c = context.colors;
     final dark = Theme.of(context).brightness == Brightness.dark;
     final compact = context.isCompact;
+    // Only icon brightness: MainActivity is edge-to-edge (transparent bars), and the bar colour setters are
+    // deprecated since Android 15 (Play flags them) and ignored there anyway.
     final overlay = SystemUiOverlayStyle(
-      statusBarColor: Colors.transparent,
-      systemNavigationBarColor: compact ? c.surfaceContainer : c.surface,
       statusBarIconBrightness: dark ? Brightness.light : Brightness.dark,
       statusBarBrightness: dark ? Brightness.dark : Brightness.light,
       systemNavigationBarIconBrightness: dark ? Brightness.light : Brightness.dark,
