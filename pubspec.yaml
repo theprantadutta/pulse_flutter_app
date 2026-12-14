@@ -60,6 +60,7 @@ dependencies:
   xml: ^7.0.1
   pointycastle: ^4.0.0
   qr: 4.0.1
+  flutter_inapp_purchase: ^11.7.1
 
 dev_dependencies:
   flutter_test:

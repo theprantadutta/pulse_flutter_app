@@ -33,6 +33,7 @@ enum UsageEvent {
   welcomeLan('welcome.lan'),
   welcomeRouter('welcome.router'),
   welcomeSkip('welcome.skip'),
+  tipDone('tip.done'),
   share('share'),
   export('export');
 

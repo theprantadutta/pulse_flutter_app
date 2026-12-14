@@ -21,16 +21,16 @@ abstract final class PulseShareConfig {
   static const websiteUrl = 'https://pulse.pranta.dev';
   static const playStoreUrl = 'https://play.google.com/store/apps/details?id=com.pranta.pulse';
 
-  /// Set once the iOS app is live; the rating row stays hidden on iOS until then.
-  static const String? appStoreUrl = null;
+  /// The iOS app (live since Dec 2026).
+  static const appStoreUrl = 'https://apps.apple.com/app/id6837617016';
 
   /// The numeric App Store id (for the in-app review page on iOS / macOS).
   static const appStoreId = '6837617016';
   static const sourceUrl = 'https://github.com/theprantadutta/pulse_flutter_app';
 
-  /// Donations aren't set up yet: an empty list shows "coming soon". Add
-  /// options here (Ko-fi, Buy Me a Coffee, GitHub Sponsors…) and they appear as
-  /// buttons on Support us.
+  /// External donation links, shown on Support us only where the store tip jar
+  /// isn't (desktop). Never on Android / iOS: Play and Apple require tips to go
+  /// through their in-app purchase (see `services/store/tip_jar.dart`).
   static const donations = <DonationOption>[];
 
   /// Rows under "Spread the word" on Support us.

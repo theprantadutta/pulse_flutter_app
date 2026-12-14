@@ -436,6 +436,14 @@ packages:
       url: "https://pub.dev"
     source: hosted
     version: "11.0.3"
+  flutter_inapp_purchase:
+    dependency: "direct main"
+    description:
+      name: flutter_inapp_purchase
+      sha256: b804ad3405d51626901dc3895209bbac61ee066d15a0fdd85a1ca2a2d4746823
+      url: "https://pub.dev"
+    source: hosted
+    version: "11.7.1"
   flutter_launcher_icons:
     dependency: "direct dev"
     description:
@@ -1065,10 +1073,10 @@ packages:
     dependency: transitive
     description:
       name: platform
-      sha256: a36d119c13416516a7b5913fbe8af8531e11633d784c550b2125f76c758524ec
+      sha256: "5d6b1b0036a5f331ebc77c850ebc8506cbc1e9416c27e59b439f917a902a4984"
       url: "https://pub.dev"
     source: hosted
-    version: "3.2.0"
+    version: "3.1.6"
   plugin_platform_interface:
     dependency: transitive
     description:

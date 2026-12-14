@@ -116,7 +116,7 @@ install-age bucket (d0, d1_6, d7_29, d30) for a rough retention view. Rules:
 - Count with `UsageCounts.count(UsageEvent.x)` at the action's entry point. A new event must be added to BOTH
   `UsageEvent` and `EVENTS` in pulse-rust-api `src/usage.rs` (the server drops unknown names; a test checks the
   lists match), and a label to `EVENT_LABEL` in `dashboard/src/lib/aggregate.ts`.
-- Never add identifiers, hosts, IPs, names, router data or results to a count.
+- Never add identifiers, hosts, IPs, names, router data or results to a count. (`tip.done` counts a tip, never its amount.)
 - The owner reads totals in the Svelte dashboard at https://pulse.pranta.dev/admin (pulse-rust-api `dashboard/`).
 - Dec 2026 read-out (first 2 weeks in production): 1–7 active devices a day, all Android; Ping 325 uses, every other
   tool single digits to ~18, Router 0, weak 7-day return. Response (1.2.7): Ping home's "More tools" row and
@@ -138,6 +138,45 @@ install-age bucket (d0, d1_6, d7_29, d30) for a rough retention view. Rules:
   Use them instead of calling `PulseNotifications.requestPermission` / `BackgroundMonitor.requestPermissions` from UI.
   The Alerts screen no longer asks on open; saving a rule asks. Location keeps its in-place card on Network.
 - Renders: `test/render/onboarding_render_test.dart`.
+
+### Tips / donations (Dec 2026, 1.2.7)
+- Owner's choice: **`flutter_inapp_purchase`** (OpenIAP, hyochan; ^11.7.1), not `in_app_purchase`. Most donation
+  services (Stripe, Buy Me a Coffee, PayPal, Ko-fi) don't work for the owner's country, and Play / Apple policy
+  requires tips to the developer to go through store billing anyway. **Never add external donation links on
+  Android / iOS.** Desktop may show links from `PulseShareConfig.donations` (empty now → a note).
+- Code: `lib/services/store/tip_jar.dart` (`tipJarProvider`, `Tip` enum, `tipJarSupportedProvider` = Android/iOS),
+  UI on Settings › Support us (`screens/settings/support_screen.dart`): hero that becomes a thank-you + "Supporter"
+  pill once someone has tipped, three tip cards with store prices, "Where your tip goes", "Good to know"
+  (one-time, unlocks nothing, paid through the store, refunds through the store), free ways to help.
+  Renders: `test/render/support_render_test.dart` (new, supporter, just-thanked, offline, desktop).
+- Products are **consumables** with the same ids on both stores: `pulse_tip_small` ($0.99), `pulse_tip_medium`
+  ($2.99), `pulse_tip_large` ($9.99). They unlock nothing, so no server verification: on `Purchased` the app calls
+  `finishTransaction(isConsumable: true)`, bumps prefs `pulse.tips.thanked` and counts `tip.done`. `load()` also
+  finishes any unfinished purchase from `getAvailablePurchases()` (paid while closed / pending cash payments).
+- **Play Console (Windows session can do it):** Setup › Payments profile must be a merchant account (Bangladesh is a
+  supported merchant location, payouts in USD). Monetize › Products › In-app products: create the three ids, active,
+  with prices. Play may refuse to create products until an AAB with the BILLING permission (added by the plugin) is
+  uploaded to a testing track. Test with license testers on a Play-installed build (`flutter run` builds show
+  "store isn't reachable").
+- **iOS / macOS session notes (owner's Mac):**
+  - The plugin is Swift Package Manager only (no CocoaPods) and needs iOS 15+ / macOS 14+. The macOS deployment
+    target was raised 10.15 → **14.0** in `macos/Runner.xcodeproj/project.pbxproj` (Dec 2026, from Windows,
+    unbuilt). First thing on the Mac: `flutter build macos --release --dart-define-from-file=secrets.json` and
+    `flutter build ipa --release --dart-define-from-file=secrets.json`; fix any deployment-target complaint in
+    Xcode › Runner › General › Minimum Deployments. The tip jar is hidden on macOS (Pulse isn't sold through the
+    Mac App Store), so macOS only has to build.
+  - Xcode › Runner › Signing & Capabilities: add **In-App Purchase** if it's missing.
+  - App Store Connect › Business: the **Paid Apps agreement**, bank and tax forms must be Active, or products
+    never load. Then the app › Monetization › In-App Purchases: three **Consumable** products with the ids above,
+    prices $0.99 / $2.99 / $9.99, an English display name + description ("A coffee: a small thank-you…"), and a
+    review screenshot of Support us (simulator, or `build/renders/support_new_phone_light.png`). A first IAP is
+    reviewed with an app version: select the three in the version's "In-App Purchases and Subscriptions" section
+    before the owner submits. Don't submit anything yourself.
+  - Testing: a StoreKit Configuration file with the three consumables (Xcode › Scheme › Run › Options › StoreKit
+    Configuration) for the simulator, or a Sandbox tester (Users and Access › Sandbox) on a device. Check: prices
+    load, buying shows the thank-you hero, a second tip of the same product works (it's consumable).
+  - App privacy label: purchases go through Apple; Pulse keeps only a local count and the anonymous `tip.done`
+    total (already covered by the usage-counts answers). Nothing new to declare unless that changes.
 
 ### Decisions made with the user
 - Persistence: **drift** (`lib/data/db/app_database.dart`, run `dart run build_runner build` after schema edits).
