@@ -1,8 +1,8 @@
 # Terms of Use for Pulse
 
-**Terms Version: 1.3**  
-**Effective Date: November 18, 2026**  
-**Last Updated: November 18, 2026**
+**Terms Version: 1.4**  
+**Effective Date: December 14, 2026**  
+**Last Updated: December 14, 2026**
 
 These terms apply to Pulse ("the app"), a network diagnostics and monitoring app made by Pranta Dutta (prantadutta1997@gmail.com, https://pranta.dev). By using the app, you agree to them.
 
@@ -24,7 +24,7 @@ The monitor and alerts are best-effort. Your operating system can pause or stop 
 
 ## The app as it is
 
-Pulse is free, and its source code is available under the Apache License 2.0. We provide it as it is, without guarantees that results are complete or accurate. We may change, update or stop parts of the app. To the extent the law allows, we are not liable for indirect losses from using it.
+Pulse is free, and its source code is available under the Apache License 2.0. On Android and iOS you can leave an optional tip in Settings, Support us: a one-time payment through Google Play or the App Store that unlocks nothing. Tips are charged under the store's terms, and refunds are covered by our refund policy at https://legal.pranta.dev/pulse/refund. We provide it as it is, without guarantees that results are complete or accurate. We may change, update or stop parts of the app. To the extent the law allows, we are not liable for indirect losses from using it.
 
 ## Changes
 

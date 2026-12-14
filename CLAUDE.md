@@ -267,7 +267,7 @@ install-age bucket (d0, d1_6, d7_29, d30) for a rough retention view. Rules:
 - Version: `msix_version` must end in `.0` for the Store; keep it in step with `version:` (currently 1.2.6.0 / 1.2.6+11; bump the build number for every Play upload).
 - Policies (Store listing): https://legal.pranta.dev/pulse/privacy and https://legal.pranta.dev/pulse/terms, served
   from `G:\Personal\MyProjects\privacy-project\Projects\pulse\` (push to master → auto-deploys). Current versions:
-  privacy 1.4, terms 1.3 (privacy 1.4 Nov 25, 2026: anonymous usage counts; 1.3 Nov 18: router control, saved router logins, anonymous router results); bump them and the dates whenever data use, services or permissions change.
+  privacy 1.5, terms 1.4, refund 1.1 (Dec 14, 2026: optional tips through the stores; privacy 1.4 Nov 25, 2026: anonymous usage counts; 1.3 Nov 18: router control, saved router logins, anonymous router results); bump them and the dates whenever data use, services or permissions change.
   The app shows its own bundled copies in-app (`assets/legal/privacy.md`, `terms.md`; `LegalScreen` at
   `/settings/legal?doc=privacy|terms`, opened from Settings › Privacy and About; the globe button opens the hosted
   page). After editing the privacy-project files, copy them into `assets/legal/`: `test/render/legal_render_test.dart`
