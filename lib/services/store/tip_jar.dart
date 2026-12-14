@@ -133,7 +133,8 @@ class TipJar extends Notifier<TipJarState> {
       final prices = <Tip, String>{};
       for (final p in products) {
         final tip = Tip.fromSku(p.id);
-        if (tip != null) prices[tip] = p.displayPrice;
+        // Products not set up (or not active) in the store come back without a price: skip them.
+        if (tip != null && p.displayPrice.trim().isNotEmpty) prices[tip] = p.displayPrice;
       }
       if (prices.isEmpty) throw StateError('no tip products');
       state = state.copyWith(status: TipJarStatus.ready, prices: prices);

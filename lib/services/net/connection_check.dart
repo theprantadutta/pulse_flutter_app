@@ -67,7 +67,9 @@ class CheckResult {
 /// Thresholds: a home router normally answers in a few ms over Wi-Fi.
 const kRouterSlowMs = 40.0;
 const kInternetSlowMs = 150.0;
-const kLossBadPct = 10.0;
+
+/// 8 probes per leg: one lost reply (12.5%) is noise, two or more (25%) is a problem.
+const kLossBadPct = 20.0;
 
 /// The plain-words verdict for a finished check. [router] is null when there
 /// is no router address (no Wi-Fi / Ethernet).
@@ -128,13 +130,18 @@ CheckResult diagnose({required CheckLeg? router, required List<CheckLeg> interne
   final best = internet.where((l) => l.answered).toList()..sort((a, b) => (a.avgMs ?? 1e9).compareTo(b.avgMs ?? 1e9));
   final fastest = best.first;
   final loss = internet.map((l) => l.lossPct).reduce((a, b) => a < b ? a : b);
-  if ((fastest.avgMs ?? 0) > kInternetSlowMs || loss >= kLossBadPct) {
+  final slow = (fastest.avgMs ?? 0) > kInternetSlowMs;
+  if (slow || loss >= kLossBadPct) {
     return CheckResult(
       CheckVerdict.internetSlow,
-      'Your Wi-Fi is fine, the internet is slow',
-      'Your router answers quickly, but the internet takes ${fastest.avgMs?.round() ?? '?'} ms'
-          '${loss >= kLossBadPct ? ' and drops ${loss.round()}% of replies' : ''}. That is on your internet '
-          "provider's side. A speed test shows how much bandwidth you're getting.",
+      slow ? 'Your Wi-Fi is fine, the internet is slow' : 'Your Wi-Fi is fine, the internet is dropping replies',
+      slow
+          ? 'Your router answers quickly, but the internet takes ${fastest.avgMs?.round() ?? '?'} ms'
+                '${loss >= kLossBadPct ? ' and drops ${loss.round()}% of replies' : ''}. That is on your internet '
+                "provider's side. A speed test shows how much bandwidth you're getting."
+          : 'Your router answers every time, but ${loss.round()}% of replies from the internet go missing. That '
+                "usually means a busy or unstable line on your internet provider's side. Check again in a minute; "
+                'if it keeps happening, tell your provider.',
     );
   }
   return CheckResult(

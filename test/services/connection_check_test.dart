@@ -69,4 +69,24 @@ void main() {
     expect(diagnose(router: null, internet: fastNet, dnsOk: true).verdict, CheckVerdict.good);
     expect(diagnose(router: null, internet: [leg('1.1.1.1', ok: 0)], dnsOk: false).verdict, CheckVerdict.noNetwork);
   });
+
+  test('one lost reply out of 8 is noise, not a problem', () {
+    final r = diagnose(
+      router: leg('r'),
+      internet: [leg('1.1.1.1', ok: 5, ms: 11), leg('8.8.8.8', ok: 7, ms: 44)],
+      dnsOk: true,
+    );
+    expect(r.verdict, CheckVerdict.good);
+  });
+
+  test('fast but lossy internet says replies go missing, not slow', () {
+    final r = diagnose(
+      router: leg('r'),
+      internet: [leg('1.1.1.1', ok: 5, ms: 11), leg('8.8.8.8', ok: 5, ms: 20)],
+      dnsOk: true,
+    );
+    expect(r.verdict, CheckVerdict.internetSlow);
+    expect(r.title, contains('dropping replies'));
+    expect(r.message, contains('38%'));
+  });
 }

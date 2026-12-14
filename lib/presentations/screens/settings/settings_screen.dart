@@ -704,7 +704,7 @@ class SettingsSectionBody extends ConsumerWidget {
                 (r) => SettingsValueItem(
                   icon: PulseIcons.heart,
                   title: 'Support us',
-                  subtitle: 'Donate, rate Pulse or tell a friend',
+                  subtitle: 'Leave a tip, rate Pulse or tell a friend',
                   chevron: true,
                   onTap: () => context.push(Routes.support),
                 ),
