@@ -7,6 +7,7 @@ import '../../../core/widgets/pulse/pulse.dart';
 import '../../../providers/alerts_provider.dart';
 import '../../../providers/monitor_provider.dart';
 import '../../../services/background/monitor_engine.dart';
+import '../welcome/permission_primer.dart';
 
 /// Badge for a rule's metric (same family as the incident badges).
 class RuleBadge extends StatelessWidget {
@@ -118,6 +119,8 @@ class _RuleEditorState extends ConsumerState<RuleEditor> {
     }
     setState(() => _saving = true);
     await ref.read(alertRulesRepositoryProvider).save(_d.copyWith(title: _title.text, target: target));
+    // A rule is pointless without notifications: explain, then ask (once granted, this does nothing).
+    if (mounted) await primeNotifications(context, why: 'tell you when this rule fires');
     if (mounted) setState(() => _saving = false);
     widget.onDone();
   }

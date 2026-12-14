@@ -10,6 +10,8 @@ import '../../../data/models/session_tool.dart';
 import '../../../providers/history_provider.dart';
 import '../../../providers/ping_provider.dart';
 import '../../navigation/destinations.dart';
+import '../welcome/welcome_sheet.dart';
+import 'connection_check_sheet.dart';
 import 'ping_configure.dart';
 import 'ping_suggestions.dart';
 import 'ping_widgets.dart';
@@ -38,7 +40,11 @@ class _PingScreenState extends ConsumerState<PingScreen> {
   @override
   void initState() {
     super.initState();
-    WidgetsBinding.instance.addPostFrameCallback((_) => _checkAddQuery());
+    WidgetsBinding.instance.addPostFrameCallback((_) {
+      _checkAddQuery();
+      // A brand-new install: "What do you want to do first?" (once).
+      if (mounted && !_addSheetOpen) maybeShowWelcome(context, ref);
+    });
   }
 
   @override
@@ -369,11 +375,25 @@ class _EmptyPing extends ConsumerWidget {
                     shape: PulseShape.cookie9,
                     action: Column(
                       children: [
-                        PulseButton(
-                          label: 'Add host',
-                          icon: PulseIcons.plus,
-                          size: PulseButtonSize.large,
-                          onPressed: () => showAddHostSheet(context),
+                        Wrap(
+                          alignment: WrapAlignment.center,
+                          spacing: 8,
+                          runSpacing: 8,
+                          children: [
+                            PulseButton(
+                              label: 'Add host',
+                              icon: PulseIcons.plus,
+                              size: PulseButtonSize.large,
+                              onPressed: () => showAddHostSheet(context),
+                            ),
+                            PulseButton(
+                              label: 'Check my connection',
+                              icon: PulseIcons.signal,
+                              size: PulseButtonSize.large,
+                              style: PulseButtonStyle.tonal,
+                              onPressed: () => showConnectionCheck(context, ref),
+                            ),
+                          ],
                         ),
                         const SizedBox(height: 12),
                         FittedBox(

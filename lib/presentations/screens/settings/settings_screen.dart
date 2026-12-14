@@ -27,6 +27,7 @@ import '../../../services/usage_counts.dart';
 import 'legal_screen.dart';
 import 'settings_widgets.dart';
 import '../../../services/widgets/home_widgets.dart';
+import '../welcome/permission_primer.dart';
 
 const kPrivacyUrl = 'https://legal.pranta.dev/pulse/privacy';
 const kTermsUrl = 'https://legal.pranta.dev/pulse/terms';
@@ -388,7 +389,7 @@ class SettingsSectionBody extends ConsumerWidget {
               value: s.notificationsEnabled,
               onChanged: (v) async {
                 if (v &&
-                    !await PulseNotifications.requestPermission() &&
+                    !await primeNotifications(context, why: 'tell you when a host goes down') &&
                     (Platform.isAndroid || Platform.isIOS || Platform.isMacOS)) {
                   snack('Notifications are blocked in system settings');
                 }
@@ -428,7 +429,7 @@ class SettingsSectionBody extends ConsumerWidget {
                     : 'Keeps a small notification while Pulse checks your targets',
                 value: s.monitorInBackground,
                 onChanged: (v) async {
-                  if (v) await BackgroundMonitor.requestPermissions();
+                  if (v) await primeBackgroundMonitor(context);
                   await set((x) => x.copyWith(monitorInBackground: v));
                 },
               ),
@@ -454,7 +455,7 @@ class SettingsSectionBody extends ConsumerWidget {
                 value: s.notificationsEnabled,
                 onChanged: (v) async {
                   if (v &&
-                      !await PulseNotifications.requestPermission() &&
+                      !await primeNotifications(context, why: 'tell you when a host goes down') &&
                       (Platform.isAndroid || Platform.isIOS || Platform.isMacOS)) {
                     snack('Notifications are blocked in system settings');
                   }

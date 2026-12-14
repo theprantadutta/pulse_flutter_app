@@ -11,6 +11,7 @@ import '../../../providers/settings_provider.dart';
 import '../../../services/usage_counts.dart';
 import '../../navigation/tools_catalog.dart';
 import '../monitor/monitor_sheets.dart';
+import 'connection_check_sheet.dart';
 
 // Ping is the first screen and most people never leave it (Dec 2026 usage
 // counts: 325 pings against single digits for every other tool). These put the
@@ -44,9 +45,9 @@ class PingToolsRow extends StatelessWidget {
           child: ListView.separated(
             scrollDirection: Axis.horizontal,
             clipBehavior: Clip.none,
-            itemCount: kHomeTools.length,
+            itemCount: kHomeTools.length + 1,
             separatorBuilder: (_, _) => const SizedBox(width: 8),
-            itemBuilder: (context, i) => _ToolTile(tool: kHomeTools[i]),
+            itemBuilder: (context, i) => i == 0 ? const _CheckTile() : _ToolTile(tool: kHomeTools[i - 1]),
           ),
         ),
       ],
@@ -54,31 +55,60 @@ class PingToolsRow extends StatelessWidget {
   }
 }
 
+/// "Check" opens the connection check (not a tool route).
+class _CheckTile extends ConsumerWidget {
+  const _CheckTile();
+
+  @override
+  Widget build(BuildContext context, WidgetRef ref) => _Tile(
+    name: 'Check',
+    semantics: 'Check my connection',
+    badge: const PulseShapeBadge(shape: PulseShape.cookie9, tone: PulseTone.pink, icon: PulseIcons.signal, size: 48),
+    onTap: () => showConnectionCheck(context, ref),
+  );
+}
+
 class _ToolTile extends StatelessWidget {
   const _ToolTile({required this.tool});
   final PulseTool tool;
 
   @override
+  Widget build(BuildContext context) => _Tile(
+    name: tool.name,
+    semantics: 'Open ${tool.name}',
+    badge: PulseShapeBadge(shape: tool.shape, tone: tool.tone, icon: tool.icon, size: 48),
+    onTap: () {
+      UsageCounts.count(UsageEvent.homeTool);
+      context.push(tool.route);
+    },
+  );
+}
+
+class _Tile extends StatelessWidget {
+  const _Tile({required this.name, required this.semantics, required this.badge, required this.onTap});
+  final String name;
+  final String semantics;
+  final Widget badge;
+  final VoidCallback onTap;
+
+  @override
   Widget build(BuildContext context) {
     return Semantics(
       button: true,
-      label: 'Open ${tool.name}',
+      label: semantics,
       excludeSemantics: true,
       child: SizedBox(
         width: 96,
         child: PulseCard(
           padding: const EdgeInsets.fromLTRB(8, 14, 8, 10),
           radius: 24,
-          onTap: () {
-            UsageCounts.count(UsageEvent.homeTool);
-            context.push(tool.route);
-          },
+          onTap: onTap,
           child: Column(
             children: [
-              PulseShapeBadge(shape: tool.shape, tone: tool.tone, icon: tool.icon, size: 48),
+              badge,
               const SizedBox(height: 8),
               Text(
-                tool.name,
+                name,
                 maxLines: 1,
                 overflow: TextOverflow.ellipsis,
                 textAlign: TextAlign.center,

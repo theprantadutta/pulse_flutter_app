@@ -27,6 +27,12 @@ enum UsageEvent {
   routerOpen('router.open'),
   homeTool('home.tool'),
   watchHint('watch.hint'),
+  checkRun('check.run'),
+  welcomeCheck('welcome.check'),
+  welcomeSpeed('welcome.speed'),
+  welcomeLan('welcome.lan'),
+  welcomeRouter('welcome.router'),
+  welcomeSkip('welcome.skip'),
   share('share'),
   export('export');
 

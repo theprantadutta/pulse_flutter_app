@@ -11,6 +11,7 @@ import '../../../services/background/notifications.dart';
 import '../../navigation/destinations.dart';
 import '../monitor/monitor_widgets.dart';
 import 'rule_editor.dart';
+import '../welcome/permission_primer.dart';
 
 export 'rule_editor.dart' show RuleEditor;
 
@@ -31,13 +32,6 @@ class _AlertsScreenState extends ConsumerState<AlertsScreen> {
   RuleDraft? _editing;
 
   static const _splitFrom = 760.0;
-
-  @override
-  void initState() {
-    super.initState();
-    // Alerts are pointless without notification permission.
-    PulseNotifications.requestPermission();
-  }
 
   @override
   Widget build(BuildContext context) {
@@ -249,7 +243,7 @@ class _AlertsList extends ConsumerWidget {
         leading: PulseIcon(PulseIcons.bell, size: 22, color: c.onSurfaceVariant),
         trailing: const PulseIcon(PulseIcons.chevR, size: 20),
         onTap: () async {
-          await PulseNotifications.requestPermission();
+          if (!await primeNotifications(context, why: 'show your alerts')) return;
           await PulseNotifications.show(
             id: 0x7e57,
             title: 'Pulse test alert',

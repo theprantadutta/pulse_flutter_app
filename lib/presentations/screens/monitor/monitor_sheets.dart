@@ -13,6 +13,7 @@ import '../../../providers/settings_provider.dart';
 import '../../../services/background/background_service.dart';
 import '../../navigation/destinations.dart';
 import 'monitor_widgets.dart';
+import '../welcome/permission_primer.dart';
 
 final _hostPattern = RegExp(r'^[A-Za-z0-9.\-:%_]+$');
 
@@ -109,12 +110,12 @@ class _AddTargetSheetState extends ConsumerState<_AddTargetSheet> {
       await ref.read(monitorTargetsRepositoryProvider).add(h, _name.text.trim());
       // "Run in background" is on by default, so the first target starts the
       // foreground service: ask for notifications (and battery exemption) now,
-      // or Android hides its notification and drops alert notifications.
+      // explained first, or Android hides its notification and drops alerts.
       final background = BackgroundMonitor.supported && ref.read(settingsProvider).monitorInBackground;
       final runner = ref.read(monitorRunnerProvider.notifier);
+      if (background && mounted) await primeBackgroundMonitor(context);
       if (mounted) Navigator.of(context).pop();
       if (background) {
-        await BackgroundMonitor.requestPermissions();
         // The service may have started before the answer; restart it so its
         // notification is posted now that it's allowed.
         await runner.refreshService();
@@ -440,7 +441,7 @@ class _OptionsSheet extends ConsumerWidget {
                       : 'Keeps a small notification while Pulse checks your targets',
                   value: s.monitorInBackground,
                   onChanged: (v) async {
-                    if (v) await BackgroundMonitor.requestPermissions();
+                    if (v) await primeBackgroundMonitor(context);
                     await ref.read(settingsProvider.notifier).update((x) => x.copyWith(monitorInBackground: v));
                   },
                 ),

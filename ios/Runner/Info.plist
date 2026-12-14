@@ -70,7 +70,7 @@
 		<key>NSLocationWhenInUseUsageDescription</key>
 		<string>Pulse needs location access to read the name of the Wi-Fi network you are connected to.</string>
 		<key>NSLocalNetworkUsageDescription</key>
-		<string>Pulse scans and pings devices on your local network.</string>
+		<string>Pulse finds and pings the devices on your Wi-Fi when you run a LAN scan, ping a local address or manage your router. Nothing about them leaves your network.</string>
 		<key>NSBonjourServices</key>
 		<array>
 			<string>_http._tcp</string>

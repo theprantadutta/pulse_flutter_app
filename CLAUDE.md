@@ -124,6 +124,21 @@ install-age bucket (d0, d1_6, d7_29, d30) for a rough retention view. Rules:
   when the Router screen opens, review prompt after 3 runs from day 2. `test/services/usage_counts_test.dart`
   reads the server's `EVENTS` from `../pulse-rust-api/src/usage.rs`.
 
+### Onboarding (Dec 2026, 1.2.7)
+- **Check my connection** (`services/net/connection_check.dart` + `providers/connection_check_provider.dart`,
+  sheet `screens/ping/connection_check_sheet.dart`): pings the router, 1.1.1.1 and 8.8.8.8 together (8 rounds) plus a
+  DNS lookup, then `diagnose()` (pure, unit-tested) gives a plain verdict: good / no network / router down / internet
+  down / DNS / Wi-Fi slow / internet slow. Opened from the empty Ping screen, the first "More tools" tile and the
+  welcome sheet. Event `check.run`.
+- **Welcome sheet** (`screens/welcome/welcome_sheet.dart`): once, on a brand-new install (prefs `pulse.welcome.shown`
+  and no History), from `PingScreen`; never under `FLUTTER_TEST`. Four answers (check, speed, LAN, router) or skip;
+  events `welcome.*`.
+- **Permission primers** (`screens/welcome/permission_primer.dart`): `primeNotifications(context, why:)` and
+  `primeBackgroundMonitor(context)` explain in one sentence before the system prompt, only when not yet granted.
+  Use them instead of calling `PulseNotifications.requestPermission` / `BackgroundMonitor.requestPermissions` from UI.
+  The Alerts screen no longer asks on open; saving a rule asks. Location keeps its in-place card on Network.
+- Renders: `test/render/onboarding_render_test.dart`.
+
 ### Decisions made with the user
 - Persistence: **drift** (`lib/data/db/app_database.dart`, run `dart run build_runner build` after schema edits).
 - **No stubs anywhere.** Every screen/provider must be fully real: LAN scan, Monitor, Alerts, Geo IP, Packet loss
