@@ -235,7 +235,7 @@ the .gitignore entries stay so a stray `flutterfire configure` never commits con
 ## iOS / App Store (Nov 2026)
 - **App Store Connect:** "Pulse: Ping & Network Tools", Apple ID 6837617016, SKU `com.pranta.pulse`, team 9M6X7M798T.
   Bundle IDs `com.pranta.pulse` + `com.pranta.pulse.PulseWidgets`, App Group `group.com.pranta.pulse` (App Groups +
-  Access Wi-Fi Information on both). 1.2.1 (6) was rejected Nov 22 under Guideline 2.1 (Information Needed: a screen recording plus purpose, usage, external services, regions, regulation answers in the review Notes); the version was renamed 1.2.2 and resubmitted with build 7 on Nov 23, 2026 22:30, with the review video attached (see `docs/APP_STORE_LISTING.md`). Listing text, privacy
+  Access Wi-Fi Information on both). 1.2.1 (6) was rejected Nov 22 under Guideline 2.1 (Information Needed: a screen recording plus purpose, usage, external services, regions, regulation answers in the review Notes); the version was renamed 1.2.2 and resubmitted with build 7 on Nov 23, 2026 22:30, with the review video attached (see `docs/APP_STORE_LISTING.md`). 1.2.2 went live. **1.3.0 (12)** was submitted Dec 15, 2026 together with the three tip IAPs in one submission, with three App Previews. Listing text, privacy
   label, compliance answers and screenshot inventory: `docs/APP_STORE_LISTING.md`. Distribution profiles are in the
   owner's `~/Certificates & Documents/Apple Signing/` (`Pulse.mobileprovision`, `Pulse_Widgets.mobileprovision`);
   Xcode automatic signing is what the IPA uses. No App Store Connect API access on the team: the owner uploads.

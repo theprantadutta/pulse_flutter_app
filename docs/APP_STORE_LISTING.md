@@ -130,6 +130,27 @@ login (Keychain, sent only to the router), location (only lets iOS reveal the Wi
 Every content question: None / No. Unrestricted web access: No (the only web view shows the user's own router
 admin page). No user-generated content, messaging, ads, gambling, or contests.
 
+## 1.3.0 (12) with the tip jar (Dec 15, 2026)
+
+- **Submitted** Dec 15, 2026 00:23 as ONE review submission: iOS App 1.3.0 (build 12) plus the three tip in-app
+  purchases ("Waiting for Review", auto-release). Apple requires the first consumable to go with a new app version.
+  The version page in the 2026 App Store Connect layout has no In-App Purchases section: each IAP page's
+  **Add for Review** puts it into a Draft Submission, then the version's Add for Review joins the same draft.
+- Tips (consumables, all countries, review screenshot of Settings › Support us + a review note on each):
+  `pulse_tip_small` "A coffee" $0.99 (Apple ID 6847222392), `pulse_tip_medium` "A lunch" $2.99 (6847223144),
+  `pulse_tip_large` "A big thanks" $9.99 (6847223707).
+- What's New lists Check my connection, the welcome sheet and permission primers, Ping home suggestions, Support
+  us, in-app legal pages, anonymous usage counts, the one-admin router note and fixes. The review Notes start with a
+  "What's new in 1.3.0 and in-app purchases" section (ids, prices, where to find Support us).
+- **App Previews** (iPhone with Dynamic Island slot, 886×1920, 30 fps, silent stereo AAC, recorded on the iOS 27
+  simulator): Check my connection from the welcome sheet (24 s), Speed test (28 s), Ping board then Traceroute to
+  github.com (28 s). Made with `xcrun simctl io recordVideo` + idb taps, then trimmed/resampled with an
+  AVFoundation encoder (App Store Connect rejects previews without an audio track or off 30 fps).
+- Simulator note: on the 8 GB Mac under load (Spotlight indexing, recording, debug build) frames lagged 5–8 s, which
+  looked like missed taps and a blank Ping screen. Once a `_dependents.isEmpty` assertion showed after adding a
+  second host in an unattached debug run; it did not reproduce with `flutter attach`. Check adding several hosts on a
+  device after release.
+
 ## App Review: 2.1 rejection and resubmission (Nov 22–23, 2026)
 
 - **1.2.1 (6) rejected** Nov 22, 2026 under **Guideline 2.1 – Information Needed** (not a bug). Apple asked for, in the
