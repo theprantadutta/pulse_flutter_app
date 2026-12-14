@@ -9,6 +9,7 @@ import '../../../providers/router_provider.dart';
 import '../../../services/net/router/drivers/router_driver.dart';
 import '../../../services/net/router/router_probe.dart';
 import '../../../services/net/router/verification.dart';
+import '../../../services/usage_counts.dart';
 import '../../navigation/destinations.dart';
 import 'router_actions.dart';
 import 'router_format.dart';
@@ -18,11 +19,23 @@ import 'router_format.dart';
 /// Wi-Fi, Guest network, Port forwards) — only the ones this router actually
 /// answered — the router's details, Restart, the login, and "Full router
 /// settings" (its own admin page inside Pulse) for everything else.
-class RouterScreen extends ConsumerWidget {
+class RouterScreen extends ConsumerStatefulWidget {
   const RouterScreen({super.key});
 
   @override
-  Widget build(BuildContext context, WidgetRef ref) {
+  ConsumerState<RouterScreen> createState() => _RouterScreenState();
+}
+
+class _RouterScreenState extends ConsumerState<RouterScreen> {
+  @override
+  void initState() {
+    super.initState();
+    // Whether people open Router at all (Dec 2026: nobody had signed in).
+    UsageCounts.count(UsageEvent.routerOpen);
+  }
+
+  @override
+  Widget build(BuildContext context) {
     final profile = ref.watch(routerProfileProvider);
     return PulsePage(
       title: 'Router',
@@ -875,6 +888,14 @@ class _LoginCard extends ConsumerWidget {
               ),
             ],
           ),
+          if (signedIn) ...[
+            const SizedBox(height: 10),
+            Text(
+              "While Pulse is signed in, your router may refuse to let you sign in from a browser or another "
+              "device. That's your router's rule (one admin at a time), not Pulse's. Tap Sign out when you're done.",
+              style: context.type.bodySmall!.copyWith(color: c.onSurfaceVariant),
+            ),
+          ],
           const SizedBox(height: 12),
           Wrap(
             spacing: 8,
@@ -1283,6 +1304,8 @@ Future<void> editRouterLogin(BuildContext context, WidgetRef ref, RouterProfile 
                   style: muted,
                 ),
               ),
+              const SizedBox(height: 4),
+              const RouterOneAdminNote(),
             ],
           ),
           actions: [
@@ -1387,6 +1410,36 @@ class _Tip extends StatelessWidget {
                 const SizedBox(height: 4),
                 Text(message, style: context.type.bodyMedium!.copyWith(color: c.onSurfaceVariant)),
               ],
+            ),
+          ),
+        ],
+      ),
+    );
+  }
+}
+
+/// Most routers allow one admin session at a time, so a session left open in
+/// Pulse can lock out the router's page in a browser or another device (and the
+/// other way round). Shown wherever someone signs in to the router.
+class RouterOneAdminNote extends StatelessWidget {
+  const RouterOneAdminNote({super.key});
+
+  @override
+  Widget build(BuildContext context) {
+    final c = context.colors;
+    return Container(
+      padding: const EdgeInsets.fromLTRB(14, 12, 14, 12),
+      decoration: BoxDecoration(color: c.secondaryContainer, borderRadius: BorderRadius.circular(16)),
+      child: Row(
+        crossAxisAlignment: CrossAxisAlignment.start,
+        children: [
+          PulseIcon(PulseIcons.info, size: 20, color: c.onSecondaryContainer),
+          const SizedBox(width: 10),
+          Expanded(
+            child: Text(
+              "Most routers allow one admin at a time. If you don't sign out here, you may not be able to sign in "
+              "from a browser or another device until you do. That's your router's rule, not Pulse's.",
+              style: context.type.bodySmall!.copyWith(color: c.onSecondaryContainer),
             ),
           ),
         ],

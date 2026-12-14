@@ -1,3 +1,5 @@
+import 'dart:io';
+
 import 'dart:convert';
 
 import 'package:flutter_test/flutter_test.dart';
@@ -115,11 +117,15 @@ void main() {
   });
 
   test('every event is on the server allow-list', () {
-    const server = {
-      'active', 'ping.start', 'trace.run', 'ports.scan', 'speed.run', 'loss.run', 'lan.scan', 'geo.lookup', //
-      'monitor.add', 'alert.add', 'wol.send', 'router.signin', 'router.wifi', 'router.wan', 'router.reboot',
-      'share', 'export',
-    };
+    // Read the server's list when pulse-rust-api is checked out beside this repo.
+    final rs = File('../pulse-rust-api/src/usage.rs');
+    if (!rs.existsSync()) {
+      markTestSkipped('pulse-rust-api is not checked out beside pulse_flutter_app');
+      return;
+    }
+    final src = rs.readAsStringSync();
+    final block = RegExp(r'pub const EVENTS: &\[&str\] = &\[(.*?)\];', dotAll: true).firstMatch(src)!.group(1)!;
+    final server = RegExp(r'"([^"]+)"').allMatches(block).map((m) => m.group(1)!).toSet();
     expect(UsageEvent.values.map((e) => e.id).toSet(), server);
   });
 }

@@ -13,7 +13,7 @@ import '../../../core/widgets/pulse/pulse.dart';
 import '../../../providers/router_provider.dart';
 import '../../../services/net/router/router_probe.dart';
 import '../../navigation/destinations.dart';
-import 'router_screen.dart' show editRouterLogin;
+import 'router_screen.dart' show RouterOneAdminNote, editRouterLogin;
 
 /// "Full router settings": the router's own admin page inside Pulse. Pulse
 /// fills in the saved login (and answers HTTP Basic/Digest prompts with it),
@@ -165,6 +165,8 @@ class _AdminWebViewState extends ConsumerState<_AdminWebView> {
                 title: const Text('Remember on this device'),
                 contentPadding: EdgeInsets.zero,
               ),
+              const SizedBox(height: 4),
+              const RouterOneAdminNote(),
             ],
           ),
           actions: [

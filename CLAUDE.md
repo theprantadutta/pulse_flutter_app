@@ -60,7 +60,7 @@ It replaced the earlier "Wire" design (branch `redesign/wire`, now merged histor
   at start (≤ every 12 h) and offers Update / Restart. Play's flow only works on builds installed from Play
   (internal testing or later), never on `flutter run` builds.
 - `app_reviews.dart`: every saved run (HistoryRepository `onSaved`) is a review moment; the native review sheet
-  (`in_app_review`) shows after 5 runs and 3 days, at most every 120 days and 3 times. "Rate Pulse" buttons open the
+  (`in_app_review`) shows after 3 runs, from the second day (Dec 2026: was 5 runs / 3 days), at most every 120 days and 3 times. "Rate Pulse" buttons open the
   store page instead (requestReview from a button may show nothing). iOS uses `PulseShareConfig.appStoreId` = 6837617016.
 
 ### Home screen widgets (Nov 2026)
@@ -96,6 +96,9 @@ It replaced the earlier "Wire" design (branch `redesign/wire`, now merged histor
   (connection type), Port forwards. Changes go through `runRouterAction` (Try it / read-back / "Did it work?");
   reports go to pulse-rust-api `/api/v1/router/*` unless Settings › Privacy › "Share router results" is off. Never
   retry a sign-in automatically (routers lock the admin out) and never force-sign-out another session without asking.
+- Most routers allow one admin session at a time: while Pulse is signed in, the router's page in a browser or another
+  device can be refused (owner's report, Dec 2026). `RouterOneAdminNote` says so in both sign-in dialogs, and the
+  signed-in login card asks people to tap Sign out when done. It's the router's rule, not Pulse's; say it that way.
 - Store screenshots for router screens: `flutter test test/render/store_screens_test.dart` + `python tools/store_shots.py`
   (sample data only). Listing text: `docs/PLAY_STORE_LISTING.md`.
 - Router logins are saved only when the user ticks "Remember on this device" (default off); otherwise in memory for
@@ -115,6 +118,11 @@ install-age bucket (d0, d1_6, d7_29, d30) for a rough retention view. Rules:
   lists match), and a label to `EVENT_LABEL` in `dashboard/src/lib/aggregate.ts`.
 - Never add identifiers, hosts, IPs, names, router data or results to a count.
 - The owner reads totals in the Svelte dashboard at https://pulse.pranta.dev/admin (pulse-rust-api `dashboard/`).
+- Dec 2026 read-out (first 2 weeks in production): 1–7 active devices a day, all Android; Ping 325 uses, every other
+  tool single digits to ~18, Router 0, weak 7-day return. Response (1.2.7): Ping home's "More tools" row and
+  "Watch this host?" card (`screens/ping/ping_suggestions.dart`, events `home.tool` / `watch.hint`), `router.open`
+  when the Router screen opens, review prompt after 3 runs from day 2. `test/services/usage_counts_test.dart`
+  reads the server's `EVENTS` from `../pulse-rust-api/src/usage.rs`.
 
 ### Decisions made with the user
 - Persistence: **drift** (`lib/data/db/app_database.dart`, run `dart run build_runner build` after schema edits).

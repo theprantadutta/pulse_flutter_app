@@ -15,11 +15,11 @@ void main() {
   int daysAgo(int d) => now.millisecondsSinceEpoch - d * day;
 
   test('not before enough successful runs and a few days of use', () async {
-    final (r, _) = await make({kReviewMomentsKey: 4, kReviewFirstMomentKey: daysAgo(10)});
-    expect(r.isDue(now: now), isFalse, reason: 'only 4 runs');
-    final (r2, _) = await make({kReviewMomentsKey: 9, kReviewFirstMomentKey: daysAgo(1)});
-    expect(r2.isDue(now: now), isFalse, reason: 'first run was yesterday');
-    final (r3, _) = await make({kReviewMomentsKey: 5, kReviewFirstMomentKey: daysAgo(3)});
+    final (r, _) = await make({kReviewMomentsKey: 2, kReviewFirstMomentKey: daysAgo(10)});
+    expect(r.isDue(now: now), isFalse, reason: 'only 2 runs');
+    final (r2, _) = await make({kReviewMomentsKey: 9, kReviewFirstMomentKey: now.millisecondsSinceEpoch - day ~/ 2});
+    expect(r2.isDue(now: now), isFalse, reason: 'first run was today');
+    final (r3, _) = await make({kReviewMomentsKey: 3, kReviewFirstMomentKey: daysAgo(1)});
     expect(r3.isDue(now: now), isTrue);
   });
 

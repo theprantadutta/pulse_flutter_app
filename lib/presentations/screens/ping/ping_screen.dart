@@ -11,6 +11,7 @@ import '../../../providers/history_provider.dart';
 import '../../../providers/ping_provider.dart';
 import '../../navigation/destinations.dart';
 import 'ping_configure.dart';
+import 'ping_suggestions.dart';
 import 'ping_widgets.dart';
 
 /// 02 Ping (home): every host on the multi-ping board.
@@ -193,6 +194,7 @@ class _PhoneHome extends ConsumerWidget {
             PulseStat('Jitter', fmtMs(st.jitter)),
           ],
         ),
+        WatchHostHint(session: s),
         if (others.isNotEmpty) ...[
           const PulseSectionLabel('Other hosts', padding: EdgeInsets.fromLTRB(4, 18, 0, 8)),
           PulseSegmentedList(
@@ -214,6 +216,7 @@ class _PhoneHome extends ConsumerWidget {
             ],
           ),
         ],
+        const PingToolsRow(),
       ],
     );
   }
@@ -418,6 +421,7 @@ class _EmptyPing extends ConsumerWidget {
                       ],
                     ),
                   ],
+                  if (compact) const PingToolsRow(),
                 ],
               ),
             ),

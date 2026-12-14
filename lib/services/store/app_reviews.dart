@@ -24,7 +24,7 @@ class ReviewMoments extends Notifier<int> {
 }
 
 /// In-app reviews. The native review sheet (Google Play / App Store) is only
-/// asked for at a good moment: after several successful runs, a few days in,
+/// asked for at a good moment: after three successful runs, from the second day of use,
 /// at most three times and never twice within four months. Stores limit how
 /// often it may appear and may show nothing, so the "Rate Pulse" buttons open
 /// the store page instead, which always works.
@@ -32,8 +32,8 @@ class AppReviews {
   AppReviews(this._prefs);
   final SharedPreferences _prefs;
 
-  static const momentsNeeded = 5;
-  static const daysBeforeAsking = 3;
+  static const momentsNeeded = 3;
+  static const daysBeforeAsking = 1;
   static const daysBetweenAsks = 120;
   static const maxAsks = 3;
 

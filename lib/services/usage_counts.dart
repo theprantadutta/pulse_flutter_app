@@ -24,6 +24,9 @@ enum UsageEvent {
   routerWifi('router.wifi'),
   routerWan('router.wan'),
   routerReboot('router.reboot'),
+  routerOpen('router.open'),
+  homeTool('home.tool'),
+  watchHint('watch.hint'),
   share('share'),
   export('export');
 

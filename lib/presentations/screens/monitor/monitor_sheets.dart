@@ -65,19 +65,23 @@ class _SheetHeader extends StatelessWidget {
 // Add target
 // ---------------------------------------------------------------------------
 
-/// Adds a monitored host (re-enables it if it already exists).
-Future<void> showAddTargetSheet(BuildContext context) => _sheet<void>(context, (_) => const _AddTargetSheet());
+/// Adds a monitored host (re-enables it if it already exists). [host] and
+/// [name] prefill the form (Ping's "Watch this host").
+Future<void> showAddTargetSheet(BuildContext context, {String? host, String? name}) =>
+    _sheet<void>(context, (_) => _AddTargetSheet(host: host, name: name));
 
 class _AddTargetSheet extends ConsumerStatefulWidget {
-  const _AddTargetSheet();
+  const _AddTargetSheet({this.host, this.name});
+  final String? host;
+  final String? name;
 
   @override
   ConsumerState<_AddTargetSheet> createState() => _AddTargetSheetState();
 }
 
 class _AddTargetSheetState extends ConsumerState<_AddTargetSheet> {
-  final _host = TextEditingController();
-  final _name = TextEditingController();
+  late final _host = TextEditingController(text: widget.host ?? '');
+  late final _name = TextEditingController(text: widget.name ?? '');
   String? _error;
   bool _saving = false;
 
